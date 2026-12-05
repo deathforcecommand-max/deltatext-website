@@ -1,0 +1,7 @@
+[
+  {"question":"What is DeltaText?","answer":"DeltaText is a real, English-first programming language designed to make programs understandable. Its current interpreter implements a small scripting foundation."},
+  {"question":"Can I download it yet?","answer":"A verified public download has not been configured. The Downloads page will show Coming Soon until an official GitHub release is ready."},
+  {"question":"Is DeltaText open source?","answer":"The language and Studio source projects remain private. Publishing this separate website does not publish their source code."},
+  {"question":"Can I build games or graphical apps?","answer":"GUI libraries, 2D games, and possible 3D support are development goals. They are not current language features."},
+  {"question":"What does D.F.U mean?","answer":"D.F.U stands for Death Force Universe, the creator’s fictional universe that inspires DeltaText’s visual identity. DeltaText is also a real programming project."}
+]

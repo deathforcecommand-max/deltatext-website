@@ -1,0 +1,8 @@
+[
+  {"title":"Core language","status":"In development","description":"Build on the scripting foundation with functions, local scopes, lists, dictionaries, and conversion tools. Each addition needs a specification and tests."},
+  {"title":"DeltaText Studio","status":"In development","description":"Refine the desktop editing experience, improve reliability, and prepare verified public distributions."},
+  {"title":"Graphical applications","status":"Exploring","description":"Explore language libraries for windows, controls, and events. Studio itself does not make GUI commands part of DeltaText."},
+  {"title":"2D game development","status":"Exploring","description":"Investigate the foundations for drawing, input, animation, and small 2D games."},
+  {"title":"Standalone executables","status":"Planned","description":"Explore packaging user-written .dt programs as standalone applications. A Studio executable is separate from this goal."},
+  {"title":"Potential 3D support","status":"Long-term possibility","description":"Consider 3D tooling only after the language and earlier development goals mature."}
+]

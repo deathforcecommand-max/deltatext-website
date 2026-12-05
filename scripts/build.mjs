@@ -1,0 +1,43 @@
+import { access, cp, lstat, mkdir, rm, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { root, loadData } from './data.mjs';
+import { routes, renderPage } from '../src/templates.mjs';
+import { escapeHtml } from '../src/highlight.mjs';
+
+export async function build() {
+  const data = await loadData();
+  if (process.env.SITE_URL) data.settings.siteUrl = process.env.SITE_URL;
+  data.basePath = process.env.BASE_PATH || (data.settings.siteUrl ? new URL(data.settings.siteUrl).pathname : '/');
+  data.basePath = data.basePath.replace(/\/$/,'')+'/';
+  const out = path.resolve(root,'dist');
+  if (path.dirname(out)!==root || path.basename(out)!=='dist') throw new Error('Invalid build directory.');
+  try { if ((await lstat(out)).isSymbolicLink()) throw new Error('Build directory must not be a symbolic link.'); }
+  catch (error) { if (error.code!=='ENOENT') throw error; }
+  const manual = path.join(root,'manual',data.settings.manual.file);
+  try { await access(manual); data.manualAvailable = true; } catch { data.manualAvailable = false; }
+  await rm(out,{recursive:true,force:true});
+  await mkdir(out,{recursive:true});
+  await cp(path.join(root,'assets'),path.join(out,'assets'),{recursive:true});
+  for (const route of routes) {
+    const directory = path.join(out,route);
+    await mkdir(directory,{recursive:true});
+    await writeFile(path.join(directory,'index.html'),renderPage(route,data));
+  }
+  await writeFile(path.join(out,'404.html'),renderPage('',data,{notFound:true}));
+  await writeFile(path.join(out,'.nojekyll'),'');
+  await mkdir(path.join(out,'programs'),{recursive:true});
+  for (const ex of data.examples) await writeFile(path.join(out,'programs',ex.filename),ex.code+'\n');
+  if (data.manualAvailable) {
+    await mkdir(path.join(out,'downloads'),{recursive:true});
+    await cp(manual,path.join(out,'downloads',data.settings.manual.file));
+  }
+  if (data.settings.siteUrl && data.settings.searchEngineIndexing !== false) {
+    const origin = data.settings.siteUrl.replace(/\/$/,'');
+    await writeFile(path.join(out,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${routes.map(route=>`<url><loc>${escapeHtml(origin+'/'+(route?route+'/':''))}</loc></url>`).join('')}</urlset>`);
+    await writeFile(path.join(out,'robots.txt'),`User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`);
+  } else await writeFile(path.join(out,'robots.txt'),'User-agent: *\nAllow: /\n');
+  console.log(`Built ${routes.length} pages, a custom 404, ${data.examples.length} .dt downloads${data.manualAvailable?', and the reference manual':''}.`);
+  return {data,out};
+}
+if (process.argv[1] && path.resolve(process.argv[1])===fileURLToPath(import.meta.url)) await build();

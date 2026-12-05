@@ -1,0 +1,43 @@
+name: Bug report
+description: Report a reproducible problem in DeltaText or Studio.
+title: "[Bug] "
+body:
+  - type: input
+    id: version
+    attributes:
+      label: DeltaText and Studio versions
+      placeholder: Interpreter 0.1.0, Studio version if applicable
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Operating system
+      description: Include the OS version and architecture if known.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Explain how to reproduce the problem from a fresh start.
+    validations:
+      required: true
+  - type: textarea
+    id: code
+    attributes:
+      label: Small example program
+      description: Remove personal information and private project content.
+      render: text
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior and complete error message
+    validations:
+      required: true

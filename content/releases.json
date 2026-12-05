@@ -1,0 +1,49 @@
+{
+  "languageVersion": "0.1.0",
+  "products": [
+    {
+      "id": "studio",
+      "name": "DeltaText Studio",
+      "subtitle": "Your place to write, run, and explore.",
+      "description": "The D.F Command editor brings tabs, a project explorer, Run/Stop controls, interactive input, syntax colors, and offline guides together. The portable preview includes the interpreter and runs without a separate Python installation.",
+      "requirements": "Windows desktop. A standalone portable preview has passed local execution checks. Exact supported Windows versions and release package details will be published with its download.",
+      "formats": [
+        "Portable Windows preview",
+        "Windows installer (planned)"
+      ],
+      "releases": [
+        {
+          "verified": true,
+          "version": "Windows preview 2026-12-04",
+          "date": "2026-12-04",
+          "url": "https://github.com/deathforcecommand-max/deltatext-website/releases/tag/studio-preview-2026-12-04",
+          "notes": "Early portable Studio build with the interpreter bundled. Passed seven standalone checks. This existing build may predate later source improvements. Functions, lists, GUI libraries, and game development are not included.",
+          "requirements": "Windows x64. No separate Python installation required. Exact Windows-version compatibility and other operating systems have not been verified.",
+          "installation": [
+            "Download the portable Windows executable below.",
+            "Keep the executable in a folder you own, then double-click it to launch Studio. No installer is included.",
+            "Save your .dt programs in a separate project folder."
+          ],
+          "assets": [
+            {
+              "label": "Download Studio · Windows x64 · 45.7 MB",
+              "url": "https://github.com/deathforcecommand-max/deltatext-website/releases/download/studio-preview-2026-12-04/DeltaText-Studio-Windows-x64.exe"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "interpreter",
+      "name": "DeltaText interpreter",
+      "subtitle": "The engine behind the language.",
+      "description": "Run .dt programs, check syntax, or explore the interactive console. The current private source implementation is version 0.1.0.",
+      "requirements": "The current source interpreter requires Python 3.11 or newer and has no third-party runtime dependencies. Public package requirements will be confirmed with its release.",
+      "formats": [
+        "Interpreter package",
+        "Release archives"
+      ],
+      "releases": []
+    }
+  ]
+}

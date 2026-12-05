@@ -1,0 +1,20 @@
+{
+  "name": "DeltaText",
+  "tagline": "Programming. In plain English.",
+  "description": "Meet DeltaText, an English-first programming language, and DeltaText Studio. Learn readable syntax, explore tested examples, and follow development.",
+  "developmentStatus": "In active development",
+  "githubRepository": "deathforcecommand-max/deltatext-website",
+  "discussionsEnabled": false,
+  "issuesEnabled": true,
+  "siteUrl": "https://deathforcecommand-max.github.io/deltatext-website",
+  "searchEngineIndexing": false,
+  "manual": {
+    "file": "DeltaText_Reference_Manual.docx",
+    "label": "Original draft reference manual",
+    "note": "The supplied manual is an early design draft. Some examples describe intended syntax rather than implemented features. Use this online reference and its tested examples for the current 0.1 interpreter."
+  },
+  "verification": {
+    "date": "2026-12-04",
+    "basis": "DeltaText 0.1 language specification, keyword directory, current interpreter, and executed website examples."
+  }
+}
