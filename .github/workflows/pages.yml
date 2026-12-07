@@ -18,16 +18,18 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - name: Expand website source on first publication
+      - name: Expand reviewed website export
         shell: bash
         run: |
-          if [ ! -f package.json ]; then
+          if [ -f deltatext-website-source.zip ]; then
             unzip -o deltatext-website-source.zip
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add assets content manual scripts src tests .gitignore package.json README.md MAINTENANCE.md PUBLISHING.md TESTING.md "Preview Website.cmd" .github/ISSUE_TEMPLATE
-            git commit -m "Expand maintainable website source"
-            git push origin HEAD:main
+            if ! git diff --cached --quiet; then
+              git commit -m "Update reviewed DeltaText website"
+              git push origin HEAD:main
+            fi
           fi
       - uses: actions/setup-node@v4
         with:
