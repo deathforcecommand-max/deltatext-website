@@ -1,8 +1,37 @@
 [
-  {"title":"Core language","status":"In development","description":"Build on the scripting foundation with functions, local scopes, lists, dictionaries, and conversion tools. Each addition needs a specification and tests."},
-  {"title":"DeltaText Studio","status":"In development","description":"Refine the desktop editing experience, improve reliability, and prepare verified public distributions."},
-  {"title":"Graphical applications","status":"Exploring","description":"Explore language libraries for windows, controls, and events. Studio itself does not make GUI commands part of DeltaText."},
-  {"title":"2D game development","status":"Exploring","description":"Investigate the foundations for drawing, input, animation, and small 2D games."},
-  {"title":"Standalone executables","status":"Planned","description":"Explore packaging user-written .dt programs as standalone applications. A Studio executable is separate from this goal."},
-  {"title":"Potential 3D support","status":"Long-term possibility","description":"Consider 3D tooling only after the language and earlier development goals mature."}
+  {
+    "title": "Core language",
+    "status": "Implemented in private candidate",
+    "description": "Functions, closures, classes, lists/tables, local imports, for-each loops, error recovery, timers and bounded background tasks."
+  },
+  {
+    "title": "DeltaText Studio",
+    "status": "Implemented in private candidate",
+    "description": "Statement debugging, member hints, live syntax checks, explicit correction previews and local executable builds."
+  },
+  {
+    "title": "DeltaText AI",
+    "status": "Implemented in private candidate",
+    "description": "Local Ollama streaming chat, Stop, private history, optional source context and parser checks. Default qwen2.5-coder:3b; AI answers still need review."
+  },
+  {
+    "title": "Application libraries",
+    "status": "Implemented foundations",
+    "description": "HTTP, JSON, SQLite, Discord APIs, native Qt GUI, Pygame 2D, TCP/UDP/WebSocket and local web servers. Live service and hardware coverage has limits."
+  },
+  {
+    "title": "Hardware and packages",
+    "status": "Implemented foundations",
+    "description": "Explicit GPIO mock mode and hash-locked local DeltaPack packages. Real Raspberry Pi devices and a public registry are not verified."
+  },
+  {
+    "title": "Public distribution",
+    "status": "Future release work",
+    "description": "Prepare an approved public candidate release. The December 4 preview remains available separately. No date is promised."
+  },
+  {
+    "title": "Broader verification",
+    "status": "Future work",
+    "description": "Expand semantic AI evaluation, interactive documentation fixtures and cross-platform testing. No 3D engine is included."
+  }
 ]

@@ -7,7 +7,8 @@ export function highlight(source) {
     if (word === 'end' || previous === 'end') return 'ending';
     if (['let','set'].includes(word)) return 'mutable';
     if (['plet','pset'].includes(word)) return 'permanent';
-    if (['if','else','repeat','while'].includes(word)) return 'control';
+    if (['if','else','repeat','while','for','each','async','await','wait','task','cancel','try','catch','break','continue','return'].includes(word)) return 'control';
+    if (['define','function','class','extends','import','as','call'].includes(word)) return 'command';
     if (['is','equals','not','greater','less','than','or','equal','and','plus','minus','multiply','divide','true','false','null'].includes(word)) return 'operator';
     if (['print','ask','create','write','append','read','file','store','in','to','times'].includes(word)) return 'command';
     return 'variable';
@@ -19,10 +20,13 @@ export function highlight(source) {
       const next = source.indexOf('\n', position);
       position = next < 0 ? source.length : next;
       token = source.slice(start, position); type = 'comment';
+    } else if (remaining.startsWith('"')) {
+      token = remaining.match(/^"(?:\\.|[^"\\])*"/)?.[0] || remaining;
+      position += token.length; type = 'literal'; previous = '';
     } else if (/^[A-Za-z_]/.test(remaining)) {
       token = remaining.match(/^[A-Za-z_][A-Za-z0-9_]*/)[0]; position += token.length;
       const word = token.toLowerCase();
-      if (word === 'text') {
+      if (word === 'text' && source.slice(Math.max(0,start-2),start) !== '::') {
         const endings = /\bend\s+(text|end)\b/gi; endings.lastIndex = position;
         let match, closed = false;
         while ((match = endings.exec(source))) {

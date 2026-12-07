@@ -1,7 +1,30 @@
 [
-  {"question":"What is DeltaText?","answer":"DeltaText is a real, English-first programming language designed to make programs understandable. Its current interpreter implements a small scripting foundation."},
-  {"question":"Can I download it yet?","answer":"A verified public download has not been configured. The Downloads page will show Coming Soon until an official GitHub release is ready."},
-  {"question":"Is DeltaText open source?","answer":"The language and Studio source projects remain private. Publishing this separate website does not publish their source code."},
-  {"question":"Can I build games or graphical apps?","answer":"GUI libraries, 2D games, and possible 3D support are development goals. They are not current language features."},
-  {"question":"What does D.F.U mean?","answer":"D.F.U stands for Death Force Universe, the creator’s fictional universe that inspires DeltaText’s visual identity. DeltaText is also a real programming project."}
+  {
+    "question": "What is DeltaText?",
+    "answer": "DeltaText is an English-first programming language. The current private 0.2.0rc1 candidate supports scripting and application foundations, while the public December 4 preview contains the earlier basics."
+  },
+  {
+    "question": "Can I download it yet?",
+    "answer": "The Downloads page links to the verified December 4 Windows preview. The newer 0.2.0rc1 candidate and DeltaText AI have not been publicly released."
+  },
+  {
+    "question": "Is DeltaText open source?",
+    "answer": "The language and Studio source projects remain private. Publishing this separate website does not publish their source code."
+  },
+  {
+    "question": "Can I build games or graphical apps?",
+    "answer": "The private candidate includes native GUI and 2D game libraries. These are not in the older public preview. There is no 3D engine; physical controllers, audible audio and non-Windows systems still need verification."
+  },
+  {
+    "question": "What does D.F.U mean?",
+    "answer": "D.F.U stands for Death Force Universe, the creator’s fictional universe that inspires DeltaText’s visual identity. DeltaText is also a real programming project."
+  },
+  {
+    "question": "Does DeltaText AI use a paid cloud API?",
+    "answer": "No. The private Studio integration talks to your local Ollama service and installed models. It supports streaming, Stop and local conversation history. It never automatically edits source or executes suggested code."
+  },
+  {
+    "question": "Can I trust every AI answer?",
+    "answer": "Review all suggestions. Generated DeltaText code blocks receive syntax checks, but those checks do not prove runtime behavior or factual accuracy. No custom DeltaText model has been trained."
+  }
 ]

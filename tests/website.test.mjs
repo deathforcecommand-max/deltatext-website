@@ -4,6 +4,27 @@ import { highlight } from '../src/highlight.mjs';
 import { loadData, validateData } from '../scripts/data.mjs';
 import { renderPage, routes } from '../src/templates.mjs';
 
+test('candidate features never masquerade as the public preview',async()=>{
+  const data=await loadData();
+  assert.equal(data.settings.languageVersion,'0.2.0rc1');
+  validateData(data);
+  assert.match(renderPage('',data),/Meet DeltaText AI/);
+  assert.match(renderPage('downloads',data),/have not been publicly released/);
+  assert.match(renderPage('downloads',data),/studio-preview-2026-12-04/);
+  assert.match(renderPage('docs',data),/id="deltatext-ai"/);
+  assert.match(renderPage('examples',data),/examples-candidate.txt/);
+  data.settings.languageVersion='0.2.0<script>';
+  assert.throws(()=>validateData(data),/languageVersion/);
+});
+
+test('expanded highlighting protects quoted text and member names',()=>{
+  const result=highlight('define function f. print "<script>". print response::text. end function.');
+  assert.ok(!result.includes('<script>'));
+  assert.match(result,/syntax-command">define/);
+  assert.match(result,/syntax-literal">&quot;&lt;script&gt;&quot;/);
+  assert.ok(!result.includes('syntax-literal">text.'));
+});
+
 test('highlighting preserves literal markup, comments, numbers, and text escapes',()=>{
   const result=highlight('print text <script> end end text end text.\n#! repeat 9\npset number to 12.5.');
   assert.ok(!result.includes('<script>'));
@@ -42,8 +63,8 @@ test('all requested pages render and planned entries have no runnable syntax',as
   assert.equal(routes.length,10);
   for(const route of routes){const html=renderPage(route,data);assert.match(html,/<main id="main"/);assert.match(html,/<h1/);}
   const docs=renderPage('docs',data);
-  assert.match(docs,/id="functions" data-doc-entry data-status="planned"/);
-  assert.match(docs,/id="lists" data-doc-entry data-status="planned"/);
+  assert.match(docs,/id="functions" data-doc-entry data-status="implemented"/);
+  assert.match(docs,/id="lists" data-doc-entry data-status="implemented"/);
 });
 
 test('configuring verified releases and community services updates all relevant pages',async()=>{
@@ -55,7 +76,7 @@ test('configuring verified releases and community services updates all relevant 
   data.releases.products[0].releases=[release];
   validateData(data);
   const downloads=renderPage('downloads',data);
-  assert.match(downloads,/Verified public packages are available/);
+  assert.match(downloads,/An earlier public preview is available/);
   assert.ok(!downloads.includes('No verified public release yet'));
   assert.match(downloads,/Test installation instruction/);
   assert.match(downloads,/Test system requirements/);

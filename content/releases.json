@@ -1,11 +1,11 @@
 {
-  "languageVersion": "0.1.0",
+  "languageVersion": "0.2.0rc1",
   "products": [
     {
       "id": "studio",
       "name": "DeltaText Studio",
       "subtitle": "Your place to write, run, and explore.",
-      "description": "The D.F Command editor brings tabs, a project explorer, Run/Stop controls, interactive input, syntax colors, and offline guides together. The portable preview includes the interpreter and runs without a separate Python installation.",
+      "description": "The private 0.2.0rc1 candidate adds debugging, Preview Suggested Fix, local executable builds, official offline guides and DeltaText AI. The public download below remains the earlier December 4 preview and does not include these additions.",
       "requirements": "Windows desktop. A standalone portable preview has passed local execution checks. Exact supported Windows versions and release package details will be published with its download.",
       "formats": [
         "Portable Windows preview",
@@ -37,7 +37,7 @@
       "id": "interpreter",
       "name": "DeltaText interpreter",
       "subtitle": "The engine behind the language.",
-      "description": "Run .dt programs, check syntax, or explore the interactive console. The current private source implementation is version 0.1.0.",
+      "description": "The current private interpreter is 0.2.0rc1, with functions, classes, collections, modules, async tasks and application libraries. No current interpreter package has been published.",
       "requirements": "The current source interpreter requires Python 3.11 or newer and has no third-party runtime dependencies. Public package requirements will be confirmed with its release.",
       "formats": [
         "Interpreter package",

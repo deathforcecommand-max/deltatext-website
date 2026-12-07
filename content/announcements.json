@@ -1,10 +1,18 @@
 [
   {
-    "date": "2026-12-04",
-    "label": "Development update",
-    "title": "A readable language. A growing toolkit.",
-    "text": "The 0.1 interpreter supports the scripting foundations. Studio provides a dedicated desktop editor. Public downloads are being prepared; no release date is announced.",
-    "link": "roadmap/",
-    "linkLabel": "Explore the roadmap"
+    "date": "2026-12-06",
+    "label": "Private candidate update",
+    "title": "DeltaText AI joins Studio.",
+    "text": "Local streaming AI chat, model selection, conversation history and optional code context are now implemented in the private Windows candidate. Suggestions never automatically edit or execute source. The public preview remains an older build.",
+    "link": "docs/#deltatext-ai",
+    "linkLabel": "Meet DeltaText AI"
+  },
+  {
+    "date": "2026-12-06",
+    "label": "Language and learning",
+    "title": "A larger language. More ways to learn.",
+    "text": "Functions, classes, lists, tables, modules and async tasks are implemented. Explore new tested examples and candidate-version reference entries.",
+    "link": "examples/",
+    "linkLabel": "Explore the examples"
   }
 ]

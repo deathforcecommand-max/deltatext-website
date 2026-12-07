@@ -12,7 +12,7 @@ export function validateData(data) {
   assert(!repo || /^[A-Za-z0-9-]+\/[A-Za-z0-9_.-]+$/.test(repo), 'githubRepository must be blank or owner/repository.');
   const site = data.settings.siteUrl;
   assert(!site || /^https:\/\/[^\s?#]+$/.test(site), 'siteUrl must be blank or a full HTTPS site address, including a project path if used.');
-  assert(/^\d+\.\d+\.\d+$/.test(data.settings.languageVersion), 'languageVersion needs a version such as 0.1.0.');
+  assert(/^\d+\.\d+\.\d+(?:rc\d+)?$/.test(data.settings.languageVersion), 'languageVersion needs a version such as 0.1.0.');
   assert(/^[A-Za-z0-9_-]+\.docx$/.test(data.settings.manual.file), 'Manual must be a simple .docx filename.');
   assert(validDate(data.settings.verification.date), 'Verification date must be YYYY-MM-DD.');
   assert(repo || (!data.settings.issuesEnabled && !data.settings.discussionsEnabled), 'Set githubRepository before enabling Issues or Discussions.');

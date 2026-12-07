@@ -1,3 +1,26 @@
 [
-  {"date":"2026-12-04","version":"Website preparation","type":"Website","title":"The official website takes shape","items":["Added a searchable command reference based on the current 0.1 specification.","Prepared beginner lessons and executable examples.","Added release, community, issue-report, and roadmap pages.","No public software release is recorded here yet."]}
+  {
+    "date": "2026-12-06",
+    "version": "Website candidate refresh",
+    "type": "Website",
+    "title": "Studio AI, expanded language and current documentation",
+    "items": [
+      "Documented the private 0.2.0rc1 candidate and local DeltaText AI integration.",
+      "Added tested function, collection, class, task and JSON examples.",
+      "Updated diagnostics, learning, FAQ and roadmap content.",
+      "Kept the older verified public preview download clearly labelled; no new software release is published by this update."
+    ]
+  },
+  {
+    "date": "2026-12-04",
+    "version": "Website preparation",
+    "type": "Website",
+    "title": "The official website takes shape",
+    "items": [
+      "Added a searchable command reference based on the current 0.1 specification.",
+      "Prepared beginner lessons and executable examples.",
+      "Added release, community, issue-report, and roadmap pages.",
+      "No public software release is recorded here yet."
+    ]
+  }
 ]

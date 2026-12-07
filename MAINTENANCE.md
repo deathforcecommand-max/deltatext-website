@@ -58,7 +58,7 @@ Installer, portable, and interpreter packages can have separate asset entries. O
 
 ## Update documentation without overstating support
 
-Set a reference entry’s `status` to `implemented` only after verifying its behavior in the actual interpreter. Use `planned` for design ideas and omit its `example` field so a proposal cannot appear as a runnable sample. Function and list syntax in the supplied draft manual is not implemented in 0.1.
+Set a reference entry’s `status` to `implemented` only after verifying its behavior in the actual interpreter. Use `planned` for design ideas and omit its `example` field so a proposal cannot appear as a runnable sample. Functions and collections are implemented in the private 0.2.0rc1 candidate; mark candidate-only examples clearly because the public December 4 preview predates them.
 
 Each example’s `output` is the exact displayed output, without a final newline. `inputs` supplies answers to `ask`. Sample file writes should use disposable practice filenames. Do not add unpublished D.F.U lore to public samples.
 
@@ -93,3 +93,7 @@ Do not edit `dist/`; the next build replaces it. For visual changes, edit `asset
 Only after you choose to publish, follow [PUBLISHING.md](PUBLISHING.md). In your separate public website repository, upload or commit the changed source files, then check the Actions run. If automatic publishing is enabled, pushing to the default branch publishes the change. Remove the `PAGES_PUBLISH_ENABLED` repository variable or set it to `false` to pause automatic publishing.
 
 For a clean local export, run `npm run package` again. Upload the source ZIP’s extracted contents, including `.github/`, to the public website repository. This also includes changes to documentation, styles, issue forms, and workflow configuration.
+
+## December 6 candidate refresh
+
+The site describes 0.2.0rc1 and local Studio AI, while preserving the older verified public preview download. Do not replace that link with a local file or claim the current candidate is public. The build generates two example collections from approved website examples only; it does not copy the private Studio source, AI history, model files or full workspace documentation.
