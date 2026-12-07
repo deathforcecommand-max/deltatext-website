@@ -97,3 +97,15 @@ For a clean local export, run `npm run package` again. Upload the source ZIP’s
 ## December 6 candidate refresh
 
 The site describes 0.2.0rc1 and local Studio AI, while preserving the older verified public preview download. Do not replace that link with a local file or claim the current candidate is public. The build generates two example collections from approved website examples only; it does not copy the private Studio source, AI history, model files or full workspace documentation.
+
+## December 7 simplified design and rollback
+
+The homepage uses a brief introduction, a working example, three resource links and a concise release-status section. Shared page headings and navigation use direct labels.
+
+The local Git checkpoint before this redesign is `45f0a75` (`Checkpoint published website before simplification`). From the DeltaText workspace, restore only the website with:
+
+```powershell
+git restore --source=45f0a75 -- website
+```
+
+This replaces current website edits with the checkpoint. Review and commit the restored website, rebuild the source export, and publish it to restore the live design as well. The private Studio workspace is outside this restore path. The public website repository also preserves earlier designs in its commit history.
