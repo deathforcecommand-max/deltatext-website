@@ -30,7 +30,7 @@ function zip(entries){
 
 const {out}=await checkSite();
 const folders=['assets','content','manual','scripts','src','tests','.github'];
-const filenames=['.gitignore','package.json','README.md','MAINTENANCE.md','PUBLISHING.md','TESTING.md','Preview Website.cmd'];
+const filenames=['.gitattributes','.gitignore','package.json','README.md','MAINTENANCE.md','PUBLISHING.md','TESTING.md','Preview Website.cmd'];
 const source=[];
 for(const folder of folders)for(const item of await entriesFor(path.join(root,folder)))source.push({name:`${folder}/${item.name}`,bytes:item.bytes});
 for(const filename of filenames)source.push({name:filename,bytes:await readFile(path.join(root,filename))});

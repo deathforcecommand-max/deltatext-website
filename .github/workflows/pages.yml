@@ -1,48 +1,59 @@
-name: Publish DeltaText website
+name: Check and publish website
+
 on:
   push:
-    branches: [main]
+    branches: [main, master]
+  pull_request:
   workflow_dispatch:
+
 permissions:
-  contents: write
-  pages: write
-  id-token: write
+  contents: read
+
 concurrency:
-  group: pages
-  cancel-in-progress: false
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  publish:
+  build:
+    permissions:
+      contents: read
+      pages: read
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-      - name: Expand reviewed website export
-        shell: bash
-        run: |
-          if [ -f deltatext-website-source.zip ]; then
-            unzip -o deltatext-website-source.zip
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add assets content manual scripts src tests .gitignore package.json README.md MAINTENANCE.md PUBLISHING.md TESTING.md "Preview Website.cmd" .github/ISSUE_TEMPLATE
-            if ! git diff --cached --quiet; then
-              git commit -m "Update reviewed DeltaText website"
-              git push origin HEAD:main
-            fi
-          fi
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
-      - uses: actions/configure-pages@v5
+          package-manager-cache: false
+      - name: Confirm this is the separate website repository
+        run: node -e "if(require('./package.json').name!=='deltatext-website'||require('fs').existsSync('deltatext'))process.exit(1)"
+      - name: Configure Pages
         id: pages
+        if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && vars.PAGES_PUBLISH_ENABLED == 'true')
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - run: npm test
       - run: npm run check
         env:
           SITE_URL: ${{ steps.pages.outputs.base_url }}
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
-      - uses: actions/upload-pages-artifact@v3
+      - name: Upload only the generated public website
+        if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && vars.PAGES_PUBLISH_ENABLED == 'true')
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: dist
-      - uses: actions/deploy-pages@v4
+  deploy:
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && vars.PAGES_PUBLISH_ENABLED == 'true')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish to GitHub Pages
         id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

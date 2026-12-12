@@ -1,33 +1,36 @@
 {
-  "languageVersion": "0.2.0rc1",
+  "languageVersion": "0.8.2",
   "products": [
     {
       "id": "studio",
       "name": "DeltaText Studio",
-      "subtitle": "Your place to write, run, and explore.",
-      "description": "The private 0.2.0rc1 candidate adds debugging, Preview Suggested Fix, local executable builds, official offline guides and DeltaText AI. The public download below remains the earlier December 4 preview and does not include these additions.",
-      "requirements": "Windows desktop. A standalone portable preview has passed local execution checks. Exact supported Windows versions and release package details will be published with its download.",
+      "subtitle": "Write, run, debug and learn.",
+      "description": "The public 0.8.2 editor includes the interpreter, diagnostics, completion, debugger, Academy, executable exports and development libraries. DeltaText AI is not included.",
+      "requirements": "Windows x64. Tested on Windows 11. No separate Python installation is required for the portable application.",
       "formats": [
-        "Portable Windows preview",
-        "Windows installer (planned)"
+        "Portable Windows application"
       ],
       "releases": [
         {
           "verified": true,
-          "version": "Windows preview 2026-12-04",
-          "date": "2026-12-04",
-          "url": "https://github.com/deathforcecommand-max/deltatext-website/releases/tag/studio-preview-2026-12-04",
-          "notes": "Early portable Studio build with the interpreter bundled. Passed seven standalone checks. This existing build may predate later source improvements. Functions, lists, GUI libraries, and game development are not included.",
-          "requirements": "Windows x64. No separate Python installation required. Exact Windows-version compatibility and other operating systems have not been verified.",
+          "version": "0.8.2",
+          "date": "2026-12-11",
+          "url": "https://github.com/deathforcecommand-max/DeltaText-Public/releases/tag/v0.8.2",
+          "notes": "Public edition with MAKE, OPEN, optional periods, comparison choices and the existing language and development libraries. The AI assistant is excluded.",
+          "requirements": "Windows x64; tested on Windows 11. Keep your own programs in a separate project folder.",
           "installation": [
-            "Download the portable Windows executable below.",
-            "Keep the executable in a folder you own, then double-click it to launch Studio. No installer is included.",
-            "Save your .dt programs in a separate project folder."
+            "Download the portable ZIP and extract it into a folder you own.",
+            "Open DeltaText Studio.exe. Start in the Library Hub or open a .dt file.",
+            "Save your work and close an older Studio before switching versions."
           ],
           "assets": [
             {
-              "label": "Download Studio · Windows x64 · 45.7 MB",
-              "url": "https://github.com/deathforcecommand-max/deltatext-website/releases/download/studio-preview-2026-12-04/DeltaText-Studio-Windows-x64.exe"
+              "label": "Download Studio 0.8.2 · Windows x64 ZIP",
+              "url": "https://github.com/deathforcecommand-max/DeltaText-Public/releases/download/v0.8.2/DeltaText-Studio-0.8.2-Windows-x64.zip"
+            },
+            {
+              "label": "SHA-256 checksums",
+              "url": "https://github.com/deathforcecommand-max/DeltaText-Public/releases/download/v0.8.2/SHA256SUMS.txt"
             }
           ]
         }
@@ -35,15 +38,34 @@
     },
     {
       "id": "interpreter",
-      "name": "DeltaText interpreter",
-      "subtitle": "The engine behind the language.",
-      "description": "The current private interpreter is 0.2.0rc1, with functions, classes, collections, modules, async tasks and application libraries. No current interpreter package has been published.",
-      "requirements": "The current source interpreter requires Python 3.11 or newer and has no third-party runtime dependencies. Public package requirements will be confirmed with its release.",
+      "name": "DeltaText source",
+      "subtitle": "Read the code or run the interpreter.",
+      "description": "The public source includes the interpreter, non-AI Studio edition, examples and automated tests.",
+      "requirements": "Python 3.11 or newer for the core interpreter. Studio source additionally needs the pinned desktop dependencies. Windows builds are verified using Python 3.15.",
       "formats": [
-        "Interpreter package",
-        "Release archives"
+        "Source ZIP"
       ],
-      "releases": []
+      "releases": [
+        {
+          "verified": true,
+          "version": "0.8.2",
+          "date": "2026-12-11",
+          "url": "https://github.com/deathforcecommand-max/DeltaText-Public/releases/tag/v0.8.2",
+          "notes": "A reviewed public source snapshot without private history, credentials, local reports, or the AI implementation.",
+          "requirements": "Python 3.11 or newer for the interpreter; see README for Studio dependencies.",
+          "installation": [
+            "Download and extract the source ZIP.",
+            "Open a terminal inside the extracted folder.",
+            "Run python -m deltatext examples/hello.dt. Follow README.md to run Studio from source."
+          ],
+          "assets": [
+            {
+              "label": "Download public source ZIP",
+              "url": "https://github.com/deathforcecommand-max/DeltaText-Public/releases/download/v0.8.2/DeltaText-0.8.2-source.zip"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

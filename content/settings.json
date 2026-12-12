@@ -1,20 +1,21 @@
 {
   "name": "DeltaText",
   "tagline": "Programming. In plain English.",
-  "description": "DeltaText: an English-first language with functions, classes, applications, and local AI in Studio. Explore tested examples and distinguish the current candidate from the public preview.",
-  "developmentStatus": "0.2.0rc1 · private Windows candidate",
-  "githubRepository": "deathforcecommand-max/deltatext-website",
+  "description": "DeltaText 0.8.2: an English-first language, a Windows editor, examples and documentation.",
+  "developmentStatus": "0.8.2 · public Windows release",
+  "githubRepository": "deathforcecommand-max/DeltaText-Public",
   "discussionsEnabled": false,
   "issuesEnabled": true,
   "siteUrl": "https://deathforcecommand-max.github.io/deltatext-website",
-  "searchEngineIndexing": false,
+  "searchEngineIndexing": true,
   "manual": {
     "file": "DeltaText_Reference_Manual.docx",
-    "label": "Original draft reference manual",
-    "note": "This original Word manual is a historical design draft. Use the current reference and tested examples for 0.2.0rc1; the public December 4 preview supports fewer features."
+    "enabled": false,
+    "label": "Online language reference",
+    "note": "This reference describes the public 0.8.2 release. Examples use implemented syntax; planned libraries are marked separately."
   },
   "verification": {
-    "date": "2026-12-06",
-    "basis": "Current 0.2.0rc1 specification, tested examples and verified local Studio build. Live Discord, physical GPIO and non-Windows platforms remain unverified."
+    "date": "2026-12-11",
+    "basis": "The public interpreter and Windows Studio build are tested before release. Development libraries retain their BETA status. Other desktop operating systems and iPhone support are not verified."
   }
 }

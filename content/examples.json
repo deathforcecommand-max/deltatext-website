@@ -4,41 +4,39 @@
     "title": "Hello, DeltaText",
     "filename": "hello.dt",
     "category": "Basics",
-    "description": "A first program in two readable instructions. print adds a new line after each message.",
-    "code": "#! Your first DeltaText program\nprint text Hello, world! end text.\nprint text Welcome to DeltaText. end text.",
+    "description": "PRINT displays text. Final periods are optional on separate complete instructions.",
+    "code": "print \"Hello, world!\"\nprint \"Welcome to DeltaText.\"",
     "output": "Hello, world!\nWelcome to DeltaText.",
     "inputs": []
   },
   {
     "id": "variables",
-    "title": "Keep track of a value",
+    "title": "Store and update a value",
     "filename": "variables.dt",
     "category": "Basics",
-    "description": "Store a changing value and a constant. Commas let print combine several values on one line.",
-    "code": "pset maximumhealth to 100.\nlet health to maximumhealth.\nset health to health minus 25.\nprint text Health end text, health, text of end text, maximumhealth.",
-    "output": "Health 75 of 100",
+    "description": "LET and SET both create or update a mutable variable.",
+    "code": "let health = 100\nset health = health - 25\nprint health",
+    "output": "75",
     "inputs": []
   },
   {
-    "id": "input",
-    "title": "Ask a question",
-    "filename": "input.dt",
+    "id": "constants",
+    "title": "Keep a permanent value",
+    "filename": "constants.dt",
     "category": "Basics",
-    "description": "Ask for a name, store the text, and print a greeting. Try Alex when the program asks for input.",
-    "code": "ask text What is your name?  end text, store in name.\nprint text Welcome, end text, name.",
-    "output": "What is your name? Welcome, Alex",
-    "inputs": [
-      "Alex"
-    ]
+    "description": "PLET and PSET create permanent variables that cannot be updated.",
+    "code": "plet maximum = 100\nprint maximum",
+    "output": "100",
+    "inputs": []
   },
   {
     "id": "math",
-    "title": "Calculate supplies",
-    "filename": "supplies.dt",
+    "title": "Calculate a result",
+    "filename": "math.dt",
     "category": "Basics",
-    "description": "Arithmetic uses English operators. Base-10 decimals make 0.1 plus 0.2 print as 0.3.",
-    "code": "let supply to 10.\nset supply to supply plus 5.\nset supply to supply multiply 2.\nset supply to supply minus 6.\nset supply to supply divide 2.\nprint supply.\nprint 0.1 plus 0.2.",
-    "output": "12\n0.3",
+    "description": "Decimals and ordinary arithmetic work in expressions.",
+    "code": "let total = (1.5 + 2.5) * 3\nprint total",
+    "output": "12",
     "inputs": []
   },
   {
@@ -46,108 +44,122 @@
     "title": "Choose a branch",
     "filename": "conditions.dt",
     "category": "Control flow",
-    "description": "Check a health value, then run the first matching branch.",
-    "code": "let health to 75.\nif health is 100.\n    print text Healthy end text.\nelse if health is greater than 0.\n    print text Injured end text.\nelse.\n    print text No health remaining end text.\nend if.",
-    "output": "Injured",
+    "description": "IF runs a block only when its condition is true.",
+    "code": "let health = 25\nif health < 50\n    print \"Use a medkit.\"\nelse\n    print \"Ready.\"\nend if",
+    "output": "Use a medkit.",
     "inputs": []
   },
   {
-    "id": "loops",
-    "title": "A simple countdown",
-    "filename": "countdown.dt",
+    "id": "choices",
+    "title": "Accept either answer",
+    "filename": "choices.dt",
     "category": "Control flow",
-    "description": "Count down with while, then repeat a message. Each loop has an explicit ending.",
-    "code": "let count to 3.\nwhile count is greater than 0.\n    print count.\n    set count to count minus 1.\nend while.\nrepeat 2 times.\n    print text System ready end text.\nend repeat.",
-    "output": "3\n2\n1\nSystem ready\nSystem ready",
+    "description": "A comma lists equality alternatives; shorthand OR also accepts text or number choices.",
+    "code": "let answer = \"NO\"\nif lower(answer) is \"yes\", \"no\"\n    print \"Recognized answer.\"\nend if",
+    "output": "Recognized answer.",
+    "inputs": []
+  },
+  {
+    "id": "repeat",
+    "title": "Repeat a block",
+    "filename": "repeat.dt",
+    "category": "Control flow",
+    "description": "REPEAT runs a block a fixed number of times.",
+    "code": "repeat 3 times\n    print \"Hello\"\nend repeat",
+    "output": "Hello\nHello\nHello",
+    "inputs": []
+  },
+  {
+    "id": "while",
+    "title": "Count with WHILE",
+    "filename": "while.dt",
+    "category": "Control flow",
+    "description": "Update the condition so your loop can finish.",
+    "code": "let count = 1\nwhile count <= 3\n    print count\n    set count = count + 1\nend while",
+    "output": "1\n2\n3",
+    "inputs": []
+  },
+  {
+    "id": "functions",
+    "title": "Reuse a function",
+    "filename": "functions.dt",
+    "category": "Projects",
+    "description": "Functions receive parameters and can return a value.",
+    "code": "function twice(value)\n    return value * 2\nend function\nprint twice(5)",
+    "output": "10",
+    "inputs": []
+  },
+  {
+    "id": "tables",
+    "title": "Create a table",
+    "filename": "tables.dt",
+    "category": "Projects",
+    "description": "MAKE TABLE creates a value with named properties.",
+    "code": "make table named soldier\nset soldier.health = 100\nprint soldier.health",
+    "output": "100",
+    "inputs": []
+  },
+  {
+    "id": "lists",
+    "title": "Visit list items",
+    "filename": "lists.dt",
+    "category": "Projects",
+    "description": "FOR EACH visits items in their existing order.",
+    "code": "let names = [\"Alex\", \"Sam\"]\nfor each name in names\n    print name\nend for",
+    "output": "Alex\nSam",
+    "inputs": []
+  },
+  {
+    "id": "then-do",
+    "title": "Continue after a condition",
+    "filename": "then-do.dt",
+    "category": "Control flow",
+    "description": "THEN DO runs after the last ordinary condition succeeded.",
+    "code": "if 25 < 50\nend if\nthen do\n    print \"Requesting a medic.\"\nend then do",
+    "output": "Requesting a medic.",
+    "inputs": []
+  },
+  {
+    "id": "check",
+    "title": "Store a condition result",
+    "filename": "check.dt",
+    "category": "Control flow",
+    "description": "CHECK stores a Boolean. It does not need END CHECK.",
+    "code": "let health = 25\ncheck if health < 50, store in injured\nprint injured",
+    "output": "true",
     "inputs": []
   },
   {
     "id": "files",
-    "title": "Save and read a note",
-    "filename": "notes.dt",
+    "title": "Write and read a file",
+    "filename": "files.dt",
     "category": "Files",
-    "description": "Write a disposable text file, append another message, then read it. This replaces a file called practice_notes.txt beside your program.",
-    "code": "write text First entry. end text to file text practice_notes.txt end text.\nappend text  Second entry. end text to file text practice_notes.txt end text.\nread file text practice_notes.txt end text, store in contents.\nprint contents.",
-    "output": "First entry. Second entry.",
+    "description": "WRITE replaces contents; APPEND adds text at the end. This example uses a disposable notes.txt.",
+    "code": "write \"Hello\" to file \"notes.txt\"\nappend \"!\" to file \"notes.txt\"\nread file \"notes.txt\", store in contents\nprint contents",
+    "output": "Hello!",
     "inputs": [],
     "files": {
-      "practice_notes.txt": "First entry. Second entry."
+      "notes.txt": "Hello!"
     }
   },
   {
-    "id": "dfu-database",
-    "title": "D.F.U information database",
-    "filename": "dfu_database.dt",
+    "id": "modules",
+    "title": "Use a standard library",
+    "filename": "modules.dt",
     "category": "Projects",
-    "description": "Build a small menu-driven information directory. Its training entries are fictional placeholders and do not reveal unpublished D.F.U lore. Enter 1, 2, or another value to explore each branch.",
-    "code": "#! D.F.U training directory — placeholder data only\nprint text D.F.U information database end text.\nprint text 1. Training units end text.\nprint text 2. Project notes end text.\nask text Select an option:  end text, store in choice.\nif choice is text 1 end text.\n    print text Training unit Alpha: sample entry. end text.\n    print text Training unit Beta: sample entry. end text.\nelse if choice is text 2 end text.\n    print text Add your own approved information here. end text.\nelse.\n    print text Invalid selection. end text.\nend if.",
-    "output": "D.F.U information database\n1. Training units\n2. Project notes\nSelect an option: Training unit Alpha: sample entry.\nTraining unit Beta: sample entry.",
-    "inputs": [
-      "1"
-    ],
-    "cases": [
-      {
-        "inputs": [
-          "2"
-        ],
-        "lastLine": "Add your own approved information here."
-      },
-      {
-        "inputs": [
-          "9"
-        ],
-        "lastLine": "Invalid selection."
-      }
-    ]
-  },
-  {
-    "id": "functions",
-    "title": "Reusable functions",
-    "filename": "functions.dt",
-    "category": "0.2 candidate",
-    "description": "Requires the private 0.2.0rc1 candidate; not supported by the public December 4 preview.",
-    "code": "define function double with value.\n    return value * 2.\nend function.\nprint double(7).",
-    "output": "14",
+    "description": "IMPORT gives a library a name in your program.",
+    "code": "import math\nprint math.sqrt(9)",
+    "output": "3",
     "inputs": []
   },
   {
-    "id": "collections",
-    "title": "Lists and tables",
-    "filename": "collections.dt",
-    "category": "0.2 candidate",
-    "description": "Requires the private 0.2.0rc1 candidate; not supported by the public December 4 preview.",
-    "code": "let inventory = [\"radio\", \"medkit\"].\nlet player = {\"health\": 100, \"inventory\": inventory}.\nset player::health = 75.\nprint player::health, player::inventory[1].",
-    "output": "75 medkit",
-    "inputs": []
-  },
-  {
-    "id": "classes",
-    "title": "Independent objects",
-    "filename": "classes.dt",
-    "category": "0.2 candidate",
-    "description": "Requires the private 0.2.0rc1 candidate; not supported by the public December 4 preview.",
-    "code": "define class Character.\n    let health = 100.\n    define function damage with amount.\n        set health = health - amount.\n    end function.\nend class.\nlet first = Character().\nlet second = Character().\nfirst::damage(25).\nprint first::health, second::health.",
-    "output": "75 100",
-    "inputs": []
-  },
-  {
-    "id": "tasks",
-    "title": "Background tasks",
-    "filename": "tasks.dt",
-    "category": "0.2 candidate",
-    "description": "Requires the private 0.2.0rc1 candidate; not supported by the public December 4 preview.",
-    "code": "define async function calculate with value.\n    wait 0.001.\n    return value * 2.\nend function.\nlet pending = calculate(8).\nprint await pending.",
-    "output": "16",
-    "inputs": []
-  },
-  {
-    "id": "json",
-    "title": "Structured data",
-    "filename": "json.dt",
-    "category": "0.2 candidate",
-    "description": "Requires the private 0.2.0rc1 candidate; not supported by the public December 4 preview.",
-    "code": "import json.\nlet save = json::decode(\"{\\\"health\\\":75}\").\nprint save::health, json::valid(\"{broken}\").",
-    "output": "75 false",
+    "id": "recovery",
+    "title": "Handle an error",
+    "filename": "recovery.dt",
+    "category": "Projects",
+    "description": "TRY/CATCH lets your program recover from a catchable error.",
+    "code": "try\n    print 1 / 0\ncatch problem\n    print \"Recovered.\"\nend try",
+    "output": "Recovered.",
     "inputs": []
   }
 ]

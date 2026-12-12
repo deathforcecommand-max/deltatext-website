@@ -7,10 +7,10 @@ export function highlight(source) {
     if (word === 'end' || previous === 'end') return 'ending';
     if (['let','set'].includes(word)) return 'mutable';
     if (['plet','pset'].includes(word)) return 'permanent';
-    if (['if','else','repeat','while','for','each','async','await','wait','task','cancel','try','catch','break','continue','return'].includes(word)) return 'control';
+    if (['if','when','then','do','check','else','repeat','while','for','each','async','await','wait','task','cancel','try','catch','break','continue','return'].includes(word)) return 'control';
     if (['define','function','class','extends','import','as','call'].includes(word)) return 'command';
-    if (['is','equals','not','greater','less','than','or','equal','and','plus','minus','multiply','divide','true','false','null'].includes(word)) return 'operator';
-    if (['print','ask','create','write','append','read','file','store','in','to','times'].includes(word)) return 'command';
+    if (['was','printed','changed','called','created','is','equals','not','greater','less','than','or','equal','and','plus','minus','multiply','divide','true','false','null'].includes(word)) return 'operator';
+    if (['make','open','using','named','print','ask','create','write','append','read','file','store','in','to','times'].includes(word)) return 'command';
     return 'variable';
   };
   while (position < source.length) {

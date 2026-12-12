@@ -1,149 +1,186 @@
 [
   {
     "id": "syntax",
-    "title": "Syntax & text",
+    "title": "Instructions, text and comments",
     "category": "Foundations",
     "status": "implemented",
-    "keywords": "print text end text comments periods case whitespace syntax hello",
-    "description": "End each instruction with a period. Wrap literal messages in text … end text. Comments start with #! and continue to the end of the line. Keywords ignore case; variable names preserve it. Save programs as UTF-8 .dt files.",
-    "example": "hello",
-    "note": "Newlines do not end instructions. Indentation improves readability but does not change execution."
+    "keywords": "instructions, text and comments put separate instructions on separate lines. final periods are optional; periods still separate multiple instructions on one line. quoted strings and text ... end text are supported. comments start with #!.",
+    "description": "Put separate instructions on separate lines. Final periods are optional; periods still separate multiple instructions on one line. Quoted strings and text ... end text are supported. Comments start with #!.",
+    "note": "Decimals, property access and punctuation inside text keep their usual meanings.",
+    "example": "hello"
   },
   {
     "id": "variables",
-    "title": "Variables & constants",
+    "title": "Mutable and permanent variables",
     "category": "Foundations",
     "status": "implemented",
-    "keywords": "set let pset plet variables constants permanent assignment",
-    "description": "set and let create or update mutable variables. pset and plet create new constants that cannot be reassigned. A constant lasts for the current run; it does not save its value to disk.",
-    "example": "variables",
-    "note": "Assignments require set/let (or pset/plet for permanent bindings). Functions have local scope; permanent bindings cannot be rebound. Collections remain mutable."
+    "keywords": "mutable and permanent variables let and set both create or update values. plet and pset create permanent variables that cannot be reassigned. variable names are case-sensitive.",
+    "description": "LET and SET both create or update values. PLET and PSET create permanent variables that cannot be reassigned. Variable names are case-sensitive.",
+    "note": "",
+    "example": "variables"
   },
   {
-    "id": "input",
-    "title": "User input",
+    "id": "arithmetic",
+    "title": "Numbers and arithmetic",
     "category": "Foundations",
     "status": "implemented",
-    "keywords": "ask store in input prompt text menu",
-    "description": "ask displays a text prompt and stores one line of input as text. Include a space at the end of the prompt if you want one. Compare menu selections with text values, not numbers.",
-    "example": "input",
-    "note": "Input arrives as text. number(answer) performs explicit conversion; catch conversion errors with try/catch."
-  },
-  {
-    "id": "mathematics",
-    "title": "Mathematics & comparisons",
-    "category": "Expressions",
-    "status": "implemented",
-    "keywords": "plus minus multiply divide mathematics arithmetic equals greater less than is not and or true false null",
-    "description": "Use plus, minus, multiply, and divide for calculations. Multiplication and division run before addition and subtraction. English comparisons, ==, and != return Boolean values; and, or, and not combine Boolean conditions.",
-    "example": "math",
-    "note": "Use intermediate variables to keep calculations easy to follow. Text is not automatically converted to a number."
+    "keywords": "numbers and arithmetic use numbers, decimals, parentheses, +, -, *, / and the documented english arithmetic words. division by zero is an error.",
+    "description": "Use numbers, decimals, parentheses, +, -, *, / and the documented English arithmetic words. Division by zero is an error.",
+    "note": "",
+    "example": "math"
   },
   {
     "id": "conditions",
-    "title": "Conditions",
+    "title": "IF, WHEN and comparisons",
     "category": "Control flow",
     "status": "implemented",
-    "keywords": "if else if else end if condition Boolean branch",
-    "description": "if runs its block when the condition is true. Add else if branches and an optional else fallback. The first matching branch runs. Finish the block with end if.",
-    "example": "conditions",
-    "note": "Conditions must be Boolean expressions. Numbers and text do not act as true or false."
+    "keywords": "if, when and comparisons if and when test boolean conditions. equality uses is, equals, = or ==; inequality uses is not or !=. close the matching block with end if or end when.",
+    "description": "IF and WHEN test Boolean conditions. Equality uses is, equals, = or ==; inequality uses is not or !=. Close the matching block with END IF or END WHEN.",
+    "note": "",
+    "example": "conditions"
+  },
+  {
+    "id": "choices",
+    "title": "Alternative values and Boolean logic",
+    "category": "Control flow",
+    "status": "implemented",
+    "keywords": "alternative values and boolean logic use answer is \"yes\", \"y\" or answer is \"yes\" or \"y\" for equality choices. and joins complete conditions and binds more tightly than or.",
+    "description": "Use answer is \"yes\", \"y\" or answer is \"yes\" or \"y\" for equality choices. AND joins complete conditions and binds more tightly than OR.",
+    "note": "Use commas for variable or computed alternatives. Repeat each WAS condition in full when joining historical checks with OR.",
+    "example": "choices"
   },
   {
     "id": "loops",
-    "title": "Repeat & while loops",
+    "title": "REPEAT, WHILE and FOR EACH",
     "category": "Control flow",
     "status": "implemented",
-    "keywords": "repeat times while loop end repeat end while iteration",
-    "description": "repeat runs a block a nonnegative integer number of times. while checks a Boolean condition before each iteration. Close each block with the matching end phrase.",
-    "example": "loops",
-    "note": "The candidate also supports for each, break and continue. The default instruction budget remains 100,000 steps."
-  },
-  {
-    "id": "files",
-    "title": "File handling",
-    "category": "Files",
-    "status": "implemented",
-    "keywords": "create file write append read file store in UTF-8 filesystem persistence",
-    "description": "create file creates a new empty file and fails if it already exists. write creates or replaces a file. append adds text and creates a missing file. read file loads all UTF-8 contents into a variable.",
-    "example": "files",
-    "note": "Paths are relative to the .dt program’s folder. write replaces existing contents; use a disposable filename while learning. append adds no automatic newline."
+    "keywords": "repeat, while and for each repeat a fixed number of times, continue while a condition is true, or visit list items with for each. keep loops finite.",
+    "description": "Repeat a fixed number of times, continue while a condition is true, or visit list items with FOR EACH. Keep loops finite.",
+    "note": "",
+    "example": "while"
   },
   {
     "id": "functions",
-    "title": "Functions",
-    "category": "0.2 candidate",
+    "title": "Functions and return values",
+    "category": "Programs",
     "status": "implemented",
-    "keywords": "functions parameters call define return scope recursion",
-    "description": "Define reusable functions with parameters, local variables and return values.",
-    "note": "Candidate syntax: define function double with value. return value * 2. end function.",
+    "keywords": "functions and return values define function name(parameters), then close it with end function. return passes a result back to a caller.",
+    "description": "Define FUNCTION name(parameters), then close it with END FUNCTION. RETURN passes a result back to a caller.",
+    "note": "",
     "example": "functions"
   },
   {
-    "id": "lists",
-    "title": "Lists & tables",
-    "category": "0.2 candidate",
+    "id": "collections",
+    "title": "Lists and tables",
+    "category": "Programs",
     "status": "implemented",
-    "keywords": "lists dictionaries collections for each add indexing",
-    "description": "Use lists, text-keyed tables and for-each loops. List indexes begin at zero; access members with ::.",
-    "note": "Candidate only. Member access is :: rather than a period.",
-    "example": "collections"
+    "keywords": "lists and tables use lists for ordered items and tables for named properties. make table named and create table named create the same kind of table.",
+    "description": "Use lists for ordered items and tables for named properties. MAKE TABLE NAMED and CREATE TABLE NAMED create the same kind of table.",
+    "note": "",
+    "example": "tables"
   },
   {
-    "id": "classes",
-    "title": "Classes and objects",
-    "category": "0.2 candidate",
+    "id": "make",
+    "title": "MAKE and existing constructors",
+    "category": "Programs",
     "status": "implemented",
-    "keywords": "Classes and objects Declare properties, constructors and methods; each instance receives independent defaults.",
-    "description": "Declare properties, constructors and methods; each instance receives independent defaults.",
-    "note": "Single inheritance is supported; no multiple inheritance or access modifiers.",
-    "example": "classes"
+    "keywords": "make and existing constructors make file creates an empty file without overwriting an existing one. library creations use make kind named value using the existing matching constructor. make does not open files.",
+    "description": "MAKE FILE creates an empty file without overwriting an existing one. Library creations use MAKE kind NAMED value USING the existing matching constructor. MAKE does not open files.",
+    "note": "",
+    "example": "tables"
   },
   {
-    "id": "tasks",
-    "title": "Tasks, timers and events",
-    "category": "0.2 candidate",
+    "id": "scopes",
+    "title": "GLOBAL and LOCAL",
+    "category": "Programs",
     "status": "implemented",
-    "keywords": "Tasks, timers and events Use async functions, await, cancellation and shared event handlers.",
-    "description": "Use async functions, await, cancellation and shared event handlers.",
-    "note": "Bounded threads provide concurrency; cancellation is cooperative.",
-    "example": "tasks"
+    "keywords": "global and local global targets the program or module root. local uses the current block or function scope. plain let and set retain their existing scope behavior.",
+    "description": "GLOBAL targets the program or module root. LOCAL uses the current block or function scope. Plain LET and SET retain their existing scope behavior.",
+    "note": "Local values can hide outer values temporarily; permanent bindings remain protected."
   },
   {
-    "id": "json",
-    "title": "JSON and SQLite",
-    "category": "0.2 candidate",
+    "id": "history",
+    "title": "WAS, THEN and CHECK",
+    "category": "Control flow",
     "status": "implemented",
-    "keywords": "JSON and SQLite Read/write structured JSON and use parameterized SQLite operations.",
-    "description": "Read/write structured JSON and use parameterized SQLite operations.",
-    "note": "File/database operations have real side effects; use disposable project data.",
-    "example": "json"
+    "keywords": "was, then and check was queries recorded events, then continues after conditions, and check stores true or false. then do needs a successful earlier ordinary condition in the same scope.",
+    "description": "WAS queries recorded events, THEN continues after conditions, and CHECK stores true or false. THEN DO needs a successful earlier ordinary condition in the same scope.",
+    "note": "",
+    "example": "then-do"
   },
   {
-    "id": "libraries",
-    "title": "Application libraries",
-    "category": "0.2 candidate",
+    "id": "files",
+    "title": "Text files and managed handles",
+    "category": "Files",
     "status": "implemented",
-    "keywords": "Application libraries The candidate includes HTTP, Discord, Qt GUI, Pygame 2D, networking, local websites and explicit mock GPIO.",
-    "description": "The candidate includes HTTP, Discord, Qt GUI, Pygame 2D, networking, local websites and explicit mock GPIO.",
-    "note": "Optional source dependencies are required. Live Discord, physical GPIO and other operating systems remain unverified."
+    "keywords": "text files and managed handles write replaces utf-8 file contents. append adds text. read file loads text into a variable. with open closes its managed handle when the block ends.",
+    "description": "WRITE replaces UTF-8 file contents. APPEND adds text. READ FILE loads text into a variable. WITH OPEN closes its managed handle when the block ends.",
+    "note": "Use filenames you own. WRITE can replace existing contents.",
+    "example": "files"
   },
   {
-    "id": "deltatext-ai",
-    "title": "DeltaText AI in Studio",
-    "category": "0.2 candidate",
+    "id": "open",
+    "title": "Open an existing file",
+    "category": "Files",
     "status": "implemented",
-    "keywords": "DeltaText AI in Studio Open the DeltaText AI bottom tab for local streaming chat, Stop, model selection and private conversations. Explain selected code or diagnostics, or opt in to active-file context.",
-    "description": "Open the DeltaText AI bottom tab for local streaming chat, Stop, model selection and private conversations. Explain selected code or diagnostics, or opt in to active-file context.",
-    "note": "Uses installed local Ollama models. Default qwen2.5-coder:3b. No automatic source edits or command execution. Parser checks are syntax-only; review every answer."
+    "keywords": "open an existing file open file \"notes.txt\" opens an existing file in its windows associated application. an existing executable path launches that application. it does not create or write a file.",
+    "description": "OPEN FILE \"notes.txt\" opens an existing file in its Windows associated application. An existing executable path launches that application. It does not create or write a file.",
+    "note": "Write text to a .txt file, then open that file. Do not write text into an application executable. OPEN is unavailable inside restricted Academy exercises."
   },
   {
-    "id": "diagnostics",
-    "title": "Diagnostics and suggested fixes",
-    "category": "0.2 candidate",
+    "id": "modules",
+    "title": "Imports and standard libraries",
+    "category": "Programs",
     "status": "implemented",
-    "keywords": "Diagnostics and suggested fixes Bare assignments such as Health = 50. receive a missing-keyword hint. Preview Suggested Fix shows the proposed set correction before Apply.",
-    "description": "Bare assignments such as Health = 50. receive a missing-keyword hint. Preview Suggested Fix shows the proposed set correction before Apply.",
-    "note": "Known plet/pset bindings get a permanence explanation without a reassignment fix. Cancel changes nothing; Apply is undoable and never silently saves."
+    "keywords": "imports and standard libraries import supports local source modules and implemented libraries such as math, strings, random, time and files.",
+    "description": "IMPORT supports local source modules and implemented libraries such as math, strings, random, time and files.",
+    "note": "",
+    "example": "modules"
+  },
+  {
+    "id": "errors",
+    "title": "Errors and suggested fixes",
+    "category": "Tools",
+    "status": "implemented",
+    "keywords": "errors and suggested fixes studio highlights diagnostics and offers a preview when a correction is safe and unambiguous. try/catch handles catchable runtime errors.",
+    "description": "Studio highlights diagnostics and offers a preview when a correction is safe and unambiguous. TRY/CATCH handles catchable runtime errors.",
+    "note": "",
+    "example": "recovery"
+  },
+  {
+    "id": "studio",
+    "title": "DeltaText Studio",
+    "category": "Tools",
+    "status": "implemented",
+    "keywords": "deltatext studio studio includes completion, syntax highlighting, tabs, project navigation, output/input, a debugger and academy exercises. save programs as utf-8 .dt files.",
+    "description": "Studio includes completion, syntax highlighting, tabs, project navigation, output/input, a debugger and Academy exercises. Save programs as UTF-8 .dt files.",
+    "note": ""
+  },
+  {
+    "id": "exports",
+    "title": "Build an executable",
+    "category": "Tools",
+    "status": "implemented",
+    "keywords": "build an executable studio can package a deltatext program with its runtime into a windows executable. this packages the interpreter rather than translating the program into native machine code.",
+    "description": "Studio can package a DeltaText program with its runtime into a Windows executable. This packages the interpreter rather than translating the program into native machine code.",
+    "note": "Recipients need any data files your program uses. They do not need a separate Python installation for the executable."
+  },
+  {
+    "id": "development-libraries",
+    "title": "Graphics, Game, Audio, GUI and Animation",
+    "category": "Libraries",
+    "status": "implemented",
+    "keywords": "graphics, game, audio, gui and animation independent development libraries support windows, entities, input, scenes, controls, sound and animation. their current apis retain beta status.",
+    "description": "Independent development libraries support windows, entities, input, scenes, controls, sound and animation. Their current APIs retain BETA status.",
+    "note": "See the public source guides and examples/development for exact supported constructors and signatures."
+  },
+  {
+    "id": "planned-networking",
+    "title": "Networking and database libraries",
+    "category": "Future",
+    "status": "planned",
+    "keywords": "networking and database libraries dedicated networking and database libraries are not implemented in this release.",
+    "description": "Dedicated networking and database libraries are not implemented in this release.",
+    "note": ""
   }
 ]

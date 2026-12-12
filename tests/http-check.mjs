@@ -17,14 +17,16 @@ for(const example of data.examples){
   assert.equal(response.status,200,example.filename);
   assert.equal(await response.text(),example.code+'\n');
 }
-const manual=await fetch(`${origin}/downloads/${data.settings.manual.file}`);
-assert.equal(manual.status,200,'Manual download');
-assert.match(manual.headers.get('content-type'),/wordprocessingml/);
-const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
-assert.equal(hash(Buffer.from(await manual.arrayBuffer())),hash(await readFile(path.join(root,'manual',data.settings.manual.file))));
+if(data.settings.manual.enabled!==false){
+ const manual=await fetch(`${origin}/downloads/${data.settings.manual.file}`);
+ assert.equal(manual.status,200,'Manual download');
+ assert.match(manual.headers.get('content-type'),/wordprocessingml/);
+ const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
+ assert.equal(hash(Buffer.from(await manual.arrayBuffer())),hash(await readFile(path.join(root,'manual',data.settings.manual.file))));
+}
 const missing=await fetch(`${origin}/missing/nested/page/`);
 assert.equal(missing.status,404);
-assert.match(await missing.text(),/Off the map/);
+assert.match(await missing.text(),/Page not found/);
 for(const asset of ['styles.css','app.js','mark.svg'])assert.equal((await fetch(`${origin}/assets/${asset}`)).status,200,asset);
 assert.equal((await fetch(`${origin}/docs`)).url,`${origin}/docs/`);
-console.log('HTTP checks passed: 10 pages, 8 exact .dt downloads, byte-matched DOCX and MIME type, 3 assets, redirects, and nested custom 404.');
+console.log('HTTP checks passed: 10 pages, 16 exact .dt downloads, 3 assets, redirects, and nested custom 404.');

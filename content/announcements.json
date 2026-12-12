@@ -1,18 +1,10 @@
 [
   {
-    "date": "2026-12-06",
-    "label": "Private candidate update",
-    "title": "DeltaText AI joins Studio.",
-    "text": "Local streaming AI chat, model selection, conversation history and optional code context are now implemented in the private Windows candidate. Suggestions never automatically edit or execute source. The public preview remains an older build.",
-    "link": "docs/#deltatext-ai",
-    "linkLabel": "Meet DeltaText AI"
-  },
-  {
-    "date": "2026-12-06",
-    "label": "Language and learning",
-    "title": "A larger language. More ways to learn.",
-    "text": "Functions, classes, lists, tables, modules and async tasks are implemented. Explore new tested examples and candidate-version reference entries.",
-    "link": "examples/",
-    "linkLabel": "Explore the examples"
+    "date": "2026-12-11",
+    "label": "Public release",
+    "title": "DeltaText 0.8.2 is available.",
+    "text": "Download the non-AI Windows Studio edition or explore the public source. MAKE, OPEN and answer choices are included.",
+    "link": "downloads/",
+    "linkLabel": "Get DeltaText 0.8.2"
   }
 ]

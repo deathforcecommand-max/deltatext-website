@@ -1,37 +1,27 @@
 [
   {
-    "title": "Core language",
-    "status": "Implemented in private candidate",
-    "description": "Functions, closures, classes, lists/tables, local imports, for-each loops, error recovery, timers and bounded background tasks."
+    "title": "Core language and editor",
+    "status": "Available",
+    "description": "Readable instructions, variables, functions, collections, modules, diagnostics and debugging are included."
   },
   {
-    "title": "DeltaText Studio",
-    "status": "Implemented in private candidate",
-    "description": "Statement debugging, member hints, live syntax checks, explicit correction previews and local executable builds."
+    "title": "Development libraries",
+    "status": "BETA",
+    "description": "Graphics, Game, Audio, GUI and Animation are implemented and still being tested and refined."
   },
   {
-    "title": "DeltaText AI",
-    "status": "Implemented in private candidate",
-    "description": "Local Ollama streaming chat, Stop, private history, optional source context and parser checks. Default qwen2.5-coder:3b; AI answers still need review."
+    "title": "Reliability and learning",
+    "status": "Ongoing",
+    "description": "Improve diagnostics, regression coverage, Academy lessons and examples while preserving existing syntax."
   },
   {
-    "title": "Application libraries",
-    "status": "Implemented foundations",
-    "description": "HTTP, JSON, SQLite, Discord APIs, native Qt GUI, Pygame 2D, TCP/UDP/WebSocket and local web servers. Live service and hardware coverage has limits."
+    "title": "Networking and database libraries",
+    "status": "Planned",
+    "description": "These dedicated libraries are not implemented. No release date is promised."
   },
   {
-    "title": "Hardware and packages",
-    "status": "Implemented foundations",
-    "description": "Explicit GPIO mock mode and hash-locked local DeltaPack packages. Real Raspberry Pi devices and a public registry are not verified."
-  },
-  {
-    "title": "Public distribution",
-    "status": "Future release work",
-    "description": "Prepare an approved public candidate release. The December 4 preview remains available separately. No date is promised."
-  },
-  {
-    "title": "Broader verification",
-    "status": "Future work",
-    "description": "Expand semantic AI evaluation, interactive documentation fixtures and cross-platform testing. No 3D engine is included."
+    "title": "Other platforms",
+    "status": "Unverified",
+    "description": "The desktop release is tested on Windows. macOS, Linux desktop releases and iPhone support are not confirmed."
   }
 ]

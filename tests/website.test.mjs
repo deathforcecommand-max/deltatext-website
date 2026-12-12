@@ -4,16 +4,16 @@ import { highlight } from '../src/highlight.mjs';
 import { loadData, validateData } from '../scripts/data.mjs';
 import { renderPage, routes } from '../src/templates.mjs';
 
-test('candidate features never masquerade as the public preview',async()=>{
+test('public launch matches the non-model release',async()=>{
   const data=await loadData();
-  assert.equal(data.settings.languageVersion,'0.2.0rc1');
+  assert.equal(data.settings.languageVersion,'0.8.2');
   validateData(data);
-  assert.match(renderPage('',data),/Meet DeltaText AI/);
-  assert.match(renderPage('downloads',data),/have not been publicly released/);
-  assert.match(renderPage('downloads',data),/studio-preview-2026-12-04/);
-  assert.match(renderPage('docs',data),/id="deltatext-ai"/);
-  assert.match(renderPage('examples',data),/examples-candidate.txt/);
-  data.settings.languageVersion='0.2.0<script>';
+  assert.match(renderPage('',data),/Available now: 0.8.2/);
+  assert.ok(!renderPage('',data).includes('Meet DeltaText AI'));
+  assert.match(renderPage('downloads',data),/DeltaText-Public/);
+  assert.match(renderPage('downloads',data),/DeltaText AI is not included/);
+  assert.ok(!renderPage('docs',data).includes('id="deltatext-ai"'));
+  data.settings.languageVersion='0.8.2<script>';
   assert.throws(()=>validateData(data),/languageVersion/);
 });
 
@@ -64,7 +64,7 @@ test('all requested pages render and planned entries have no runnable syntax',as
   for(const route of routes){const html=renderPage(route,data);assert.match(html,/<main id="main"/);assert.match(html,/<h1/);}
   const docs=renderPage('docs',data);
   assert.match(docs,/id="functions" data-doc-entry data-status="implemented"/);
-  assert.match(docs,/id="lists" data-doc-entry data-status="implemented"/);
+  assert.match(docs,/id="collections" data-doc-entry data-status="implemented"/);
 });
 
 test('configuring verified releases and community services updates all relevant pages',async()=>{
@@ -73,10 +73,11 @@ test('configuring verified releases and community services updates all relevant 
   data.settings.issuesEnabled=true;
   data.settings.discussionsEnabled=true;
   const release={verified:true,version:'0.1.1',date:'2026-12-04',notes:'A test fixture release.',requirements:'Test system requirements',installation:['Test installation instruction'],url:'https://github.com/example/website/releases/tag/v0.1.1',assets:[{label:'Test fixture package',url:'https://github.com/example/website/releases/download/v0.1.1/test.zip'}]};
+  for(const product of data.releases.products)product.releases=[];
   data.releases.products[0].releases=[release];
   validateData(data);
   const downloads=renderPage('downloads',data);
-  assert.match(downloads,/An earlier public preview is available/);
+  assert.match(downloads,/Verified public release available/);
   assert.ok(!downloads.includes('No verified public release yet'));
   assert.match(downloads,/Test installation instruction/);
   assert.match(downloads,/Test system requirements/);
